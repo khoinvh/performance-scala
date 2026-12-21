@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %-5level %logger{30} - %msg%n</pattern>
+    </encoder>
+    <immediateFlush>false</immediateFlush>
+  </appender>
+
+  <!-- Full request/response dump for every request goes ONLY to SampleAppender, which counts OK/KO
+       and keeps the first OK / first N KO per request in the run folder. -->
+  <appender name="SAMPLES" class="perf.support.SampleAppender"/>
+
+  <logger name="io.gatling.http.engine.response" level="TRACE" additivity="false">
+    <appender-ref ref="SAMPLES"/>
+  </logger>
+
+  <root level="WARN">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+
+</configuration>

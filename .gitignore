@@ -1,0 +1,11 @@
+target/
+results/
+.idea/
+*.iml
+.vscode/
+.bsp/
+.metals/
+.DS_Store
+
+# local debug runner (each dev keeps their own)
+src/test/scala/perf/Debug.scala
